@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "695738905584",
+    "firebase_url": "https://personalapp-5386b-default-rtdb.firebaseio.com",
+    "project_id": "personalapp-5386b",
+    "storage_bucket": "personalapp-5386b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:695738905584:android:fa08580757c1d3e1116335",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrrxQo3SK7xp8Ug1EXL2YfCBAG0Lz8pLw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
