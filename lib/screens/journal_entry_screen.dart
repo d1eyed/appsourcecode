@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:firstproject/constants/app_colors.dart';
 import 'package:intl/intl.dart';
 
 class JournalEntryScreen extends StatefulWidget {
@@ -45,7 +44,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
   }
 
   String _getFormattedDate() {
-    return DateFormat('MMM d, yyyy').format(DateTime.now());
+    return DateFormat('MMMM d, yyyy').format(DateTime.now());
   }
 
   void _saveEntry() {
@@ -73,66 +72,58 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.isEditing ? 'Edit Journal' : 'New Journal'),
+        title: Text(widget.isEditing ? 'Edit Journal Entry' : 'New Journal Entry'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.save),
+            onPressed: _saveEntry,
+            tooltip: 'Save',
+          ),
           if (widget.isEditing)
             IconButton(
-              icon: const Icon(Icons.delete, color: AppColors.white),
+              icon: const Icon(Icons.delete),
               onPressed: _deleteEntry,
               tooltip: 'Delete',
             ),
         ],
       ),
-      body: SingleChildScrollView(
+      body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              _currentDate,
-              style: const TextStyle(
-                color: AppColors.mediumGray,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
             TextField(
               controller: _titleController,
-              style: const TextStyle(color: AppColors.black, fontSize: 24, fontWeight: FontWeight.bold),
               decoration: const InputDecoration(
-                labelText: 'Title',
-                labelStyle: TextStyle(color: AppColors.primaryPurple, fontSize: 18),
+                hintText: 'Title',
                 border: OutlineInputBorder(),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.primaryPurple, width: 2),
-                ),
               ),
             ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _contentController,
-              maxLines: null,
-              keyboardType: TextInputType.multiline,
-              style: const TextStyle(color: AppColors.darkGray, fontSize: 18),
-              decoration: const InputDecoration(
-                labelText: 'Content',
-                alignLabelWithHint: true,
-                labelStyle: TextStyle(color: AppColors.primaryPurple, fontSize: 18),
-                border: OutlineInputBorder(),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.primaryPurple, width: 2),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Icon(Icons.calendar_today, size: 20.0, color: Colors.grey),
+                const SizedBox(width: 8),
+                Text(
+                  _currentDate,
+                  style: const TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: TextField(
+                controller: _contentController,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                decoration: const InputDecoration(
+                  hintText: 'Write your thoughts here...',
+                  border: OutlineInputBorder(),
                 ),
               ),
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.primaryPurple,
-        onPressed: _saveEntry,
-        child: const Icon(Icons.save, color: AppColors.white),
       ),
     );
   }
